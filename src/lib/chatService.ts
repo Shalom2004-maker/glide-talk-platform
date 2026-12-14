@@ -405,34 +405,46 @@ export async function getAllUsers(
 }
 
 export async function setUserAdmin(userId: string, isAdmin: boolean): Promise<void> {
-  const { error } = await supabase
-    .from("profiles")
-    .update({ is_admin: isAdmin })
-    .eq("user_id", userId);
+  const { error } = await supabase.rpc("admin_update_profile_flags", {
+    target_user_id: userId,
+    new_is_admin: isAdmin,
+    new_is_banned: null,
+    new_is_verified: null,
+    new_deleted_at: null,
+  });
   if (error) throw error;
 }
 
 export async function setUserBanned(userId: string, isBanned: boolean): Promise<void> {
-  const { error } = await supabase
-    .from("profiles")
-    .update({ is_banned: isBanned })
-    .eq("user_id", userId);
+  const { error } = await supabase.rpc("admin_update_profile_flags", {
+    target_user_id: userId,
+    new_is_admin: null,
+    new_is_banned: isBanned,
+    new_is_verified: null,
+    new_deleted_at: null,
+  });
   if (error) throw error;
 }
 
 export async function setUserVerified(userId: string, isVerified: boolean): Promise<void> {
-  const { error } = await supabase
-    .from("profiles")
-    .update({ is_verified: isVerified })
-    .eq("user_id", userId);
+  const { error } = await supabase.rpc("admin_update_profile_flags", {
+    target_user_id: userId,
+    new_is_admin: null,
+    new_is_banned: null,
+    new_is_verified: isVerified,
+    new_deleted_at: null,
+  });
   if (error) throw error;
 }
 
 export async function deleteUserProfile(userId: string): Promise<void> {
-  const { error } = await supabase
-    .from("profiles")
-    .update({ deleted_at: new Date().toISOString() })
-    .eq("user_id", userId);
+  const { error } = await supabase.rpc("admin_update_profile_flags", {
+    target_user_id: userId,
+    new_is_admin: null,
+    new_is_banned: null,
+    new_is_verified: null,
+    new_deleted_at: new Date().toISOString(),
+  });
   if (error) throw error;
 }
 
