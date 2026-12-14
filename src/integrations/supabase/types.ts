@@ -295,6 +295,16 @@ export type Database = {
         }
         Returns: string
       }
+      admin_update_profile_flags: {
+        Args: {
+          target_user_id: string
+          new_is_admin?: boolean | null
+          new_is_banned?: boolean | null
+          new_is_verified?: boolean | null
+          new_deleted_at?: string | null
+        }
+        Returns: undefined
+      }
       is_admin: {
         Args: Record<PropertyKey, never>
         Returns: boolean
